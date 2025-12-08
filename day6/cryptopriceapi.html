@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Crypto Price Checker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0d1117;
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2, h3 {
+        text-align: center;
+    }
+
+    .container {
+        max-width: 400px;
+        background: #161b22;
+        padding: 20px;
+        border-radius: 12px;
+        margin: 0 auto;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.4);
+    }
+
+    select, button {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border: none;
+        font-size: 16px;
+    }
+
+    select {
+        background: #21262d;
+        color: #fff;
+    }
+
+    button {
+        background: #238636;
+        color: #fff;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2ea043;
+    }
+
+    .result {
+        margin-top: 15px;
+        padding: 15px;
+        background: #0d1117;
+        border-radius: 8px;
+        display: none;
+    }
+
+    .crypto-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .crypto-header img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .label {
+        color: #aaa;
+    }
+
+    /* Table Style */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+        background: #161b22;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    table th, table td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #23272f;
+    }
+    table th {
+        background: #21262d;
+    }
+</style>
+</head>
+<body>
+
+<h2>Crypto Price Checker</h2>
+
+<div class="container">
+
+    <select id="cryptoSelect">
+        <option value="">Select Cryptocurrency</option>
+        <option value="bitcoin">Bitcoin (BTC)</option>
+        <option value="ethereum">Ethereum (ETH)</option>
+        <option value="tether">Tether (USDT)</option>
+        <option value="binancecoin">Binance Coin (BNB)</option>
+        <option value="solana">Solana (SOL)</option>
+        <option value="ripple">XRP (XRP)</option>
+        <option value="dogecoin">Dogecoin (DOGE)</option>
+        <option value="cardano">Cardano (ADA)</option>
+        <option value="tron">TRON (TRX)</option>
+        <option value="polkadot">Polkadot (DOT)</option>
+        <option value="litecoin">Litecoin (LTC)</option>
+    </select>
+
+    <button onclick="fetchCrypto()">Get Price</button>
+
+    <div class="result" id="resultBox">
+        <div class="crypto-header">
+            <img id="cryptoImg" src="" alt="" />
+            <h3 id="cryptoTitle"></h3>
+        </div>
+        <p><span class="label">Symbol:</span> <span id="symbol"></span></p>
+        <p><span class="label">Current Price:</span> $<span id="price"></span></p>
+        <p><span class="label">24h High:</span> $<span id="high"></span></p>
+        <p><span class="label">24h Low:</span> $<span id="low"></span></p>
+        <p><span class="label">Market Cap:</span> $<span id="marketCap"></span></p>
+    </div>
+</div>
+
+<h3>📌 Famous Cryptocurrencies</h3>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Symbol</th>
+        <th>Market Rank</th>
+    </tr>
+    <tr><td>Bitcoin</td><td>BTC</td><td>#1</td></tr>
+    <tr><td>Ethereum</td><td>ETH</td><td>#2</td></tr>
+    <tr><td>Tether</td><td>USDT</td><td>#3</td></tr>
+    <tr><td>Binance Coin</td><td>BNB</td><td>#4</td></tr>
+    <tr><td>Solana</td><td>SOL</td><td>#5</td></tr>
+    <tr><td>XRP</td><td>XRP</td><td>#6</td></tr>
+    <tr><td>Dogecoin</td><td>DOGE</td><td>#10</td></tr>
+    <tr><td>Cardano</td><td>ADA</td><td>#11</td></tr>
+    <tr><td>TRON</td><td>TRX</td><td>#12</td></tr>
+    <tr><td>Polkadot</td><td>DOT</td><td>#15</td></tr>
+</table>
+
+<script>
+async function fetchCrypto() {
+    const crypto = document.getElementById("cryptoSelect").value;
+    const resultBox = document.getElementById("resultBox");
+
+    if (!crypto) {
+        alert("Please select a cryptocurrency!");
+        return;
+    }
+
+    try {
+        const url = `https://api.coingecko.com/api/v3/coins/${crypto}`;
+        const res = await fetch(url);
+
+        if (!res.ok) {
+            alert("Could not fetch price. Try again.");
+            return;
+        }
+
+        const data = await res.json();
+
+        document.getElementById("cryptoImg").src = data.image.large;
+        document.getElementById("cryptoTitle").textContent = data.name;
+        document.getElementById("symbol").textContent = data.symbol.toUpperCase();
+        document.getElementById("price").textContent = data.market_data.current_price.usd.toLocaleString();
+        document.getElementById("high").textContent = data.market_data.high_24h.usd.toLocaleString();
+        document.getElementById("low").textContent = data.market_data.low_24h.usd.toLocaleString();
+        document.getElementById("marketCap").textContent = data.market_data.market_cap.usd.toLocaleString();
+
+        resultBox.style.display = "block";
+    } catch (err) {
+        alert("Error fetching data.");
+        console.log(err);
+    }
+}
+</script>
+
+</body>
+</html>
