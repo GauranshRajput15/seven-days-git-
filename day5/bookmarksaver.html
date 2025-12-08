@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmark Saver</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 70%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 15px;
+      margin-left: 10px;
+      font-size: 16px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    ul {
+      margin-top: 20px;
+      padding: 0;
+    }
+    li {
+      list-style: none;
+      background: #eef3ff;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background: #ff4747;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+    .delete-btn:hover {
+      background: #d90000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔖 Bookmark Saver</h2>
+
+    <input type="text" id="urlInput" placeholder="Enter website URL" />
+    <button onclick="addBookmark()">Save</button>
+
+    <ul id="bookmarkList"></ul>
+  </div>
+
+  <script>
+    // Load saved bookmarks on page load
+    document.addEventListener("DOMContentLoaded", loadBookmarks);
+
+    function addBookmark() {
+      const urlInput = document.getElementById("urlInput");
+      const url = urlInput.value.trim();
+
+      if (!url) {
+        alert("Please enter a URL");
+        return;
+      }
+
+      const bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+      bookmarks.push(url);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+      urlInput.value = "";
+      loadBookmarks();
+    }
+
+    function loadBookmarks() {
+      const bookmarkList = document.getElementById("bookmarkList");
+      bookmarkList.innerHTML = "";
+
+      const bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+      bookmarks.forEach((url, index) => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+          <a href="${url}" target="_blank">${url}</a>
+          <button class="delete-btn" onclick="deleteBookmark(${index})">Delete</button>
+        `;
+
+        bookmarkList.appendChild(li);
+      });
+    }
+
+    function deleteBookmark(index) {
+      const bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+      bookmarks.splice(index, 1);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+      loadBookmarks();
+    }
+  </script>
+</body>
+</html>
