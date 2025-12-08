@@ -1,0 +1,252 @@
+<!-- index.html - Business Portfolio (interactive) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gauransh — Business Portfolio</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#666; --accent:#2563eb;
+      --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --card:#0f1724; --muted:#9aa4b2; --accent:#1e90ff; --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, Arial; background:var(--bg); color:var(--muted); -webkit-font-smoothing:antialiased;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;background:linear-gradient(90deg,var(--card),transparent);gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{margin:0;color:var(--muted);font-size:18px}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px;border-radius:8px}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+    .controls{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+    .search{flex:1;min-width:200px}
+    .search input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:var(--card);color:var(--muted)}
+    .toggle, .btn {padding:9px 12px;border-radius:8px;border:none;cursor:pointer;background:var(--card);color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);display:flex;flex-direction:column;gap:10px}
+    .card h3{margin:0;color:#111;font-size:16px}
+    .meta{font-size:13px;color:var(--muted)}
+    .actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .actions button{flex:1}
+    .small{font-size:13px;color:var(--muted)}
+    footer{padding:26px 0;text-align:center;color:var(--muted)}
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60;padding:20px}
+    .modal.open{display:flex}
+    .modal-panel{width:100%;max-width:980px;height:80vh;background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,0.06)}
+    .iframe-wrap{flex:1}
+    .iframe-wrap iframe{width:100%;height:100%;border:0}
+    /* responsive */
+    @media (max-width:640px){
+      header{padding:14px}
+      .logo{width:44px;height:44px}
+      .modal-panel{height:86vh}
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+<header>
+  <div class="brand">
+    <div class="logo">G</div>
+    <div>
+      <h1>Gauransh — Web Projects</h1>
+      <div class="small">Restaurant • Bookmark Manager • Crypto Checker</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="controls">
+    <div class="search">
+      <input id="q" placeholder="Search projects (e.g. crypto, restaurant, bookmark)" />
+    </div>
+
+    <select id="filter" class="toggle" title="Filter">
+      <option value="all">All projects</option>
+      <option value="web">Web apps</option>
+      <option value="tool">Tools</option>
+    </select>
+
+    <button id="themeBtn" class="toggle">Toggle theme</button>
+    <button id="contactBtn" class="btn">Contact</button>
+  </div>
+
+  <section id="projects" class="grid" aria-live="polite">
+    <!-- Project cards inserted by JS -->
+  </section>
+
+  <section id="about" style="margin-top:26px;background:var(--card);padding:16px;border-radius:12px">
+    <h3 style="margin-top:0;color:#111">About this portfolio</h3>
+    <p class="small">This portfolio showcases complete projects developed with plain HTML/CSS/JS. Each project can be previewed directly in the page (embedded) or opened in a new tab. The previews use the supplied project files you uploaded (Crypto, Restaurant, Bookmark). For reference: crypto (day6.html), restaurant (Day-2.html), bookmark (day5.html). </p>
+  </section>
+
+  <section id="contact" style="margin-top:18px">
+    <div style="background:var(--card);padding:16px;border-radius:12px">
+      <h3 style="margin:0 0 8px 0;color:#111">Contact</h3>
+      <p class="small">Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+      <form id="contactForm" class="small" onsubmit="event.preventDefault(); alert('Message sent (demo)')">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input placeholder="Your name" required style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)" />
+          <input placeholder="Your email" required style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)" />
+        </div>
+        <textarea placeholder="Message" required style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+        <div style="margin-top:8px">
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Gauransh — Built with HTML / CSS / JS</footer>
+</main>
+
+<!-- Modal for preview -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-panel" role="document">
+    <div class="modal-head">
+      <div id="modalTitle" style="font-weight:600;color:var(--muted)"></div>
+      <div style="display:flex;gap:8px">
+        <a id="openFull" class="btn" target="_blank" rel="noopener">Open full</a>
+        <button id="closeModal" class="btn">Close</button>
+      </div>
+    </div>
+    <div class="iframe-wrap"><iframe id="previewFrame" srcdoc="<p style='padding:18px'>Preview loading…</p>"></iframe></div>
+  </div>
+</div>
+
+<script>
+  // Projects list — uses the three uploaded files (place these in same folder as index.html)
+  const projects = [
+    {
+      id: 'crypto',
+      title: 'Crypto Price Checker',
+      desc: 'Live crypto price search with CoinGecko API. (Preview uses day6.html.)',
+      tech: 'HTML • CSS • JS • API',
+      tag: 'tool',
+      file: 'day6.html' // uploaded file reference. :contentReference[oaicite:4]{index=4}
+    },
+    {
+      id: 'restaurant',
+      title: 'Restaurant Site - G & G',
+      desc: 'Responsive menu and booking demo. (Preview uses Day-2.html.)',
+      tech: 'HTML • CSS • Forms',
+      tag: 'web',
+      file: 'Day-2.html' // :contentReference[oaicite:5]{index=5}
+    },
+    {
+      id: 'bookmark',
+      title: 'Bookmark Manager',
+      desc: 'Save and manage bookmarks with LocalStorage. (Preview uses day5.html.)',
+      tech: 'HTML • CSS • JS • LocalStorage',
+      tag: 'tool',
+      file: 'day5.html' // :contentReference[oaicite:6]{index=6}
+    }
+  ];
+
+  const grid = document.querySelector('#projects');
+  const q = document.getElementById('q');
+  const filter = document.getElementById('filter');
+  const modal = document.getElementById('modal');
+  const previewFrame = document.getElementById('previewFrame');
+  const modalTitle = document.getElementById('modalTitle');
+  const openFull = document.getElementById('openFull');
+  const closeModal = document.getElementById('closeModal');
+  const themeBtn = document.getElementById('themeBtn');
+  const contactBtn = document.getElementById('contactBtn');
+
+  // render project cards
+  function render(list){
+    grid.innerHTML = '';
+    list.forEach(p=>{
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML = `
+        <div>
+          <h3>${p.title}</h3>
+          <div class="meta">${p.tech} • <span style="color:var(--accent)">${p.tag}</span></div>
+          <p style="margin:10px 0 0 0;color:var(--muted);font-size:14px">${p.desc}</p>
+        </div>
+        <div class="actions">
+          <button class="btn previewBtn" data-file="${p.file}" data-title="${p.title}">Preview</button>
+          <a class="btn" href="${p.file}" target="_blank" rel="noopener">Open live</a>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  // open modal + load file into iframe
+  function openPreview(file, title){
+    modalTitle.textContent = title;
+    openFull.href = file;
+    // Use iframe src to load local file; ensures same-folder preview.
+    previewFrame.src = file;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  }
+
+  // close modal
+  function closePreview(){
+    previewFrame.srcdoc = '<p style="padding:18px">Preview closed</p>';
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  }
+
+  // search + filter
+  function applyFilters(){
+    const term = q.value.trim().toLowerCase();
+    const f = filter.value;
+    const filtered = projects.filter(p=>{
+      const matchTerm = p.title.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term) || p.tech.toLowerCase().includes(term);
+      const matchFilter = f === 'all' ? true : p.tag === f;
+      return matchTerm && matchFilter;
+    });
+    render(filtered);
+  }
+
+  // event listeners
+  q.addEventListener('input', applyFilters);
+  filter.addEventListener('change', applyFilters);
+
+  // open preview on click
+  document.addEventListener('click', e=>{
+    if(e.target.matches('.previewBtn')){
+      const file = e.target.dataset.file;
+      const title = e.target.dataset.title;
+      openPreview(file, title);
+    }
+  });
+
+  closeModal.addEventListener('click', closePreview);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closePreview(); });
+
+  // theme toggle
+  themeBtn.addEventListener('click', ()=>{
+    const el = document.documentElement;
+    const cur = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    el.setAttribute('data-theme', cur);
+  });
+
+  // simple contact scroll
+  contactBtn.addEventListener('click', ()=> document.querySelector('#contact').scrollIntoView({behavior:'smooth'}));
+
+  // initial render
+  render(projects);
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Accessibility: close modal with Esc
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closePreview(); });
+</script>
