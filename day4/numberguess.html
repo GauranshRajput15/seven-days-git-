@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Guessing Game</title>
+  <style>
+    body {
+      background: linear-gradient(120deg, #4a00e0, #8e2de2);
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .game-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      width: 350px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+      animation: fadeIn 1.2s;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #ffb400;
+      color: black;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffcc33;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    #lives {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-box">
+    <h2>🎯 Number Guessing Game</h2>
+    <p>Guess a number between <b>1 and 100</b></p>
+
+    <input id="userInput" type="number" placeholder="Enter your guess">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+
+    <h3 id="result"></h3>
+    <h4 id="lives"></h4>
+
+    <button id="restartBtn" onclick="restartGame()" style="display:none; margin-top:20px;">
+      🔄 Restart Game
+    </button>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let lives = 3;
+
+    document.getElementById("lives").textContent = "❤️ Lives Left: " + lives;
+
+    function checkGuess() {
+      const guess = Number(document.getElementById("userInput").value);
+      const result = document.getElementById("result");
+
+      if (!guess) {
+        result.textContent = "⚠️ Please enter a number!";
+        result.style.color = "#ffea00";
+        return;
+      }
+
+      lives--;
+      document.getElementById("lives").textContent = "❤️ Lives Left: " + lives;
+
+      if (guess > secretNumber) {
+        result.textContent = "📉 Too High!";
+        result.style.color = "#ff4d4d";
+      } 
+      else if (guess < secretNumber) {
+        result.textContent = "📈 Too Low!";
+        result.style.color = "#4dd2ff";
+      } 
+      else {
+        result.textContent = "🎉 Correct! You Win!";
+        result.style.color = "#00ff88";
+        endGame();
+        return;
+      }
+
+      if (lives === 0) {
+        result.textContent = "💀 Game Over! The number was " + secretNumber;
+        result.style.color = "#ffffff";
+        endGame();
+      }
+    }
+
+    function endGame() {
+      document.getElementById("restartBtn").style.display = "inline-block";
+      document.getElementById("userInput").disabled = true;
+    }
+
+    function restartGame() {
+      secretNumber = Math.floor(Math.random() * 100) + 1;
+      lives = 3;
+
+      document.getElementById("result").textContent = "";
+      document.getElementById("lives").textContent = "❤️ Lives Left: " + lives;
+      document.getElementById("restartBtn").style.display = "none";
+      document.getElementById("userInput").disabled = false;
+      document.getElementById("userInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
