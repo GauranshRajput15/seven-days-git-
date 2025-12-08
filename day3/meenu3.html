@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CRITICAL for Responsiveness: This tag ensures the page scales correctly on all devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G & G RESTAURANT Menu</title>
+    
+    <style>
+        /* Define Brand Colors (Bold Food-Themed) */
+        :root {
+            --color-primary: Crimson; /* Deep Red/Chili - Bold */
+            --color-secondary: Gold; /* Amber/Mustard - Appetizing Accent */
+            --color-background: WhiteSmoke; /* Light Gray - Clean Background */
+            --color-text-dark: DarkSlateGray;
+            --color-text-light: White;
+            --color-card-bg: White;
+            --color-button-hover: Firebrick;
+            --color-border-subtle: Silver;
+        }
+
+        /* Base Styles (Laptop View) */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            text-align: center; /* Center everything globally */
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--color-primary);
+            font-size: 2.5em;
+            margin-bottom: 0.1em;
+            font-weight: 900;
+        }
+
+        h2 {
+            color: var(--color-text-dark);
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--color-secondary);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        
+        h3 {
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-top: 0;
+            border-bottom: 2px dotted var(--color-border-subtle);
+            padding-bottom: 10px;
+        }
+        
+        header p {
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Card Styling for Sections */
+        section {
+            max-width: 800px; /* Limits width on large screens */
+            margin: 40px auto;
+        }
+
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
+            padding: 30px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        
+        /* Menu Table Structure */
+        .menu-table-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .menu-table-wrapper table {
+            width: 100%;
+            border-spacing: 0;
+            table-layout: fixed; /* Ensures widths behave predictably */
+        }
+        
+        .menu-table-wrapper td {
+            padding: 15px;
+            vertical-align: top;
+        }
+        
+        /* Dishes List Styling */
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        li {
+            padding: 8px 0;
+            border-bottom: 1px dashed WhiteSmoke; 
+            font-size: 1.1em;
+            color: var(--color-text-dark);
+        }
+
+        /* Prices Table Styling */
+        .price-col {
+            border: 2px solid var(--color-secondary); 
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .price-col table {
+            border: none !important;
+            width: 100% !important; 
+            table-layout: fixed;
+            text-align: right;
+            border-collapse: separate;
+        }
+        
+        .price-col table td {
+            font-weight: bold;
+            color: var(--color-primary);
+            padding: 5px 0;
+            border: none;
+            /* New: Center price text on mobile */
+            text-align: right; 
+        }
+        
+        /* Reservation Form Styling */
+        .reservation-form table {
+            width: 100%;
+            max-width: 450px;
+            margin: 20px auto 0;
+            border-spacing: 0 15px; 
+            text-align: left; 
+        }
+
+        .reservation-form table td:first-child {
+             padding-right: 15px;
+             font-weight: 600;
+        }
+
+        .reservation-form input[type="text"],
+        .reservation-form input[type="date"],
+        .reservation-form input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid Silver; 
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .reservation-form input:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        /* CTA Button Styling */
+        input[type="submit"] {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(Crimson, 0.4); 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            min-width: 200px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--color-button-hover);
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 10px rgba(Crimson, 0.6); 
+        }
+
+        /* Footer */
+        footer {
+            padding: 10px 0;
+            border-top: 1px solid var(--color-border-subtle);
+            margin-top: 20px;
+            color: DarkSlateGray;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* RESPONSIVE DESIGN - This part makes the layout shift on mobile */
+        /* ------------------------------------------------------------------ */
+        @media (max-width: 600px) {
+            /* This section applies only when the screen width is 600 pixels or less (mobile/small tablet) */
+            
+            /* 1. Stack the Menu Columns */
+            .menu-table-wrapper tr {
+                display: flex;
+                flex-direction: column; /* This forces the <td> elements inside to stack vertically */
+            }
+            
+            /* 2. Make the stacked columns take up the full screen width */
+            .menu-table-wrapper td {
+                width: 100% !important; /* Forces full width */
+                display: block;
+                box-sizing: border-box;
+            }
+
+            /* NEW: Improve clarity on mobile */
+            /* Add strong border separation for the price column on mobile */
+            .price-col {
+                border-top: 5px solid var(--color-primary); /* Heavy top line */
+                border-left: none;
+                border-right: none;
+                border-bottom: none;
+                margin-top: 15px;
+                background-color: var(--color-background); /* Subtle background contrast */
+            }
+            
+            /* Center price column content and remove inner padding since we are on mobile */
+            .price-col table {
+                padding: 0;
+                margin: 0;
+                width: 80% !important; /* Center the price table */
+            }
+
+            .price-col h3 {
+                background-color: var(--color-primary);
+                color: var(--color-text-light);
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+                margin: -15px -15px 15px -15px; /* Pull background to edge of cell */
+                border-bottom: none;
+            }
+
+            .price-col table td {
+                 text-align: center; /* Center prices when they are stacked */
+            }
+
+            /* General mobile adjustments */
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>G & G RESTAURANT</h1>
+        <p>A taste of tradition, served with love.</p>
+        <hr>
+    </header>
+
+    <section class="card">
+        <h2>🍽️ Our Menu</h2>
+        
+        <div class="menu-table-wrapper">
+            <table border="0" width="80%">
+                <tr>
+                    <!-- Dish List Column (50% width on laptop, 100% on mobile) -->
+                    <td width="50%" valign="top">
+                        <h3>Dishes</h3>
+                        <ul>
+                            <li>Butter Chicken Masala</li>
+                            <li>Paneer Tikka</li>
+                            <li>Dal Makhani</li>
+                            <li>Aloo Gobi</li>
+                            <li>Naan (Plain/Butter)</li>
+                            <li>Stuffed Naan (Plain/Butter)</li>
+                        </ul>
+                    </td>
+
+                    <!-- Price Column (30% width on laptop, 100% on mobile) -->
+                    <td width="30%" valign="top" class="price-col"> 
+                        <h3>Prices (in INR)</h3>
+                        <table width="50%">
+                            <tbody>
+                                <tr>
+                                    <td>450</td>
+                                </tr>
+                                <tr>
+                                    <td>380</td>
+                                </tr>
+                                <tr>
+                                    <td>300</td>
+                                </tr>
+                                <tr>
+                                    <td>280</td>
+                                </tr>
+                                <tr>
+                                    <td>80</td>
+                                </tr>
+                                <tr>
+                                    <td>180</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="card reservation-form">
+        <h2>📅 Table Reservation</h2>
+        <form action="/submit_booking" method="post">
+            <table border="0">
+                
+                <tr>
+                    <td><label for="guest_name">Guest Name:</label></td>
+                    <td><input type="text" id="guest_name" name="guest_name" required></td>
+                </tr>
+                
+                <tr>
+                    <td><label for="res_date">Reservation Date:</label></td>
+                    <td><input type="date" id="res_date" name="res_date" required></td>
+                </tr>
+
+                <tr>
+                    <td><label for="num_guests">Total Guests:</label></td>
+                    <td><input type="number" id="num_guests" name="num_guests" min="1" max="20" required></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="text-align: center;">
+                        <br>
+                        <input type="submit" value="Book Table Now">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </section>
+
+    <br>
+    <footer>
+        <small>&copy; G & G RESTAURANT</small>
+    </footer>
+
+</body>
+</html>
